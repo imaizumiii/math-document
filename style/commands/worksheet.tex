@@ -1,0 +1,47 @@
+% Blank and answer-space helpers for handouts.
+\newlength{\blankheight}
+\newlength{\blankdepth}
+\newlength{\blankruledrop}
+\setlength{\blankheight}{2.2em}
+\setlength{\blankdepth}{0.35em}
+\setlength{\blankruledrop}{0.3em}
+
+\newcommand{\blank}[1][4em]{%
+  \leavevmode
+  \hbox{%
+    \rule[\dimexpr-\blankdepth\relax]{0pt}{\blankheight}%
+    \rule[\dimexpr-\blankruledrop\relax]{#1}{0.4pt}%
+  }%
+}
+\newcommand{\blankarea}[1]{\par\vspace*{#1}\par}
+\newcommand{\answerline}{\par\noindent\makebox[\linewidth]{\dotfill}\par}
+\newcommand{\answerspace}[1][3]{%
+  \par
+  \begingroup
+  \count0=0
+  \loop\ifnum\count0<#1
+    \answerline
+    \advance\count0 by 1
+  \repeat
+  \endgroup
+}
+
+\newlength{\rightwritespacewidth}
+\newlength{\rightwritespaceheight}
+\newlength{\rightwritespacegap}
+\setlength{\rightwritespacegap}{1em}
+
+\newenvironment{rightwritespace}[2]{%
+  \par\noindent
+  \setlength{\rightwritespacewidth}{#1}%
+  \setlength{\rightwritespaceheight}{#2}%
+  \begin{minipage}[t][#2][t]{\dimexpr\linewidth-\rightwritespacewidth-\rightwritespacegap\relax}
+  \vspace{0pt}%
+}{%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t][\rightwritespaceheight][t]{\rightwritespacewidth}
+    \vspace{0pt}%
+  \end{minipage}%
+  \par
+}

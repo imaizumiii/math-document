@@ -1,0 +1,93 @@
+\newcounter{example}
+\newcounter{exercise}
+
+\newcommand{\optionaltitle}[1]{%
+  \if\relax\detokenize{#1}\relax\else：#1\fi
+}
+
+\newcommand{\handouttitle}[2]{%
+  {\small #1}\par
+  \vspace{0.3em}
+  {\Large\bfseries #2}\par
+  \vspace{0.8em}
+}
+
+\newcommand{\sectionlabel}[1]{%
+  \vspace{0.4em}
+  {\large\bfseries\textcolor{HandoutBlue}{#1}}\par
+  \vspace{-0.2em}
+}
+
+\newtcolorbox{pointbox}[1]{
+  enhanced,
+  breakable,
+  colback=HandoutLightBlue,
+  colframe=HandoutBlue,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.8pt,
+  arc=1mm,
+  left=1.2mm,
+  right=1.2mm,
+  top=1mm,
+  bottom=1mm
+}
+
+\newenvironment{examplebox}[1][]{%
+  \refstepcounter{example}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=HandoutLightGreen,
+    colframe=HandoutGreen,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={例題 \theexample\optionaltitle{#1}},
+    boxrule=0.8pt,
+    arc=1mm,
+    left=1.2mm,
+    right=1.2mm,
+    top=1mm,
+    bottom=1mm
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\newenvironment{exercisebox}[1][]{%
+  \refstepcounter{exercise}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=HandoutLightOrange,
+    colframe=HandoutOrange,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={練習 \theexercise\optionaltitle{#1}},
+    boxrule=0.8pt,
+    arc=1mm,
+    left=1.2mm,
+    right=1.2mm,
+    top=1mm,
+    bottom=1mm
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\newtcolorbox{notebox}[1]{
+  enhanced,
+  breakable,
+  colback=HandoutGray,
+  colframe=black!25,
+  coltitle=black,
+  fonttitle=\bfseries,
+  title={#1},
+  boxrule=0.6pt,
+  arc=1mm,
+  left=1.2mm,
+  right=1.2mm,
+  top=1mm,
+  bottom=1mm
+}

@@ -1,0 +1,12 @@
+% Use Gothic/sans-serif text while keeping math fonts standard.
+\usepackage{luatexja-fontspec}
+
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+
+\setmainjfont[
+  BoldFont=HaranoAjiGothic-Medium.otf
+]{HaranoAjiGothic-Regular.otf}
+\setsansjfont[
+  BoldFont=HaranoAjiGothic-Medium.otf
+]{HaranoAjiGothic-Regular.otf}
